@@ -30,6 +30,13 @@ const Rbx = (function () {
     { id: 3, from: "Noob123", sub: "Trade?", body: "Hey, want to trade hats?", unread: false }
   ];
 
+  // Easter egg: quem usa o username de um amigo (tbloper, builderman, telamon, roblox, shedletsky,
+  // stickmasterluke, noob123) ganha SEMPRE a mesma skin que esse amigo tem na lista de Friends.
+  const fixedAvatar = key => {
+    const f = FRIENDS.find(x => x.n.toLowerCase() === key);
+    return f ? (f.src || "textures/" + f.img) : null;
+  };
+
   // ---- armazenamento (com fallback em memória se o navegador bloquear) ----
   const mem = {};
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } };
@@ -69,7 +76,7 @@ const Rbx = (function () {
     let acc = all[key];
     if (!acc) {
       acc = { key, name, avatar: 1 + Math.floor(Math.random() * AVATAR_COUNT),
-              robux: 120, tix: 3450, club: "OBC", msgs: defaultMsgs(), welcomed: true };
+              robux: 120, tix: 3450, club: "OBC", msgs: defaultMsgs(), welcomed: true, avatarSrc: fixedAvatar(key) };
       all[key] = acc;
       set(ACCOUNTS, JSON.stringify(all));
     }
@@ -84,6 +91,9 @@ const Rbx = (function () {
     if (!a) { go("index.html?out=1", true); throw new Error("not logged in"); }   // out=1 = trava anti-loop
     // contas criadas antes desta mensagem existir também recebem a boas-vindas (uma única vez)
     if (!a.welcomed) { a.msgs.unshift(welcomeMsg()); a.welcomed = true; save(a); }
+    // contas já criadas com um desses nomes também passam a ter a skin fixa
+    const fx = fixedAvatar(a.key);
+    if (fx && a.avatarSrc !== fx) { a.avatarSrc = fx; save(a); }
     return a;
   }
   const unread = acc => acc.msgs.filter(m => m.unread).length;
@@ -147,9 +157,9 @@ const Rbx = (function () {
   }
   function fit() {
     const p = phone(), w = innerWidth, h = innerHeight;
-    // celular/tablet: reconhecido pelo sistema (Android, iPhone...) ou por tela com toque, não só pelo tamanho
-    const mobile = Math.min(w, h) <= 600 || matchMedia("(pointer: coarse)").matches
-                   || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    // celular = tela de toque (ponteiro "coarse") ou lado menor pequeno; não depende de um número exato
+    let coarse = false; try { coarse = matchMedia("(pointer: coarse)").matches; } catch (e) {}
+    const mobile = coarse || Math.min(w, h) <= 600;
     let k;
     if (mobile && w <= h) {            // celular em pé: ocupa a tela toda (escala pela largura e estica a altura)
       k = w / 320;

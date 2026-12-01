@@ -28,7 +28,8 @@
 <script>
   const me = Rbx.need();
   document.getElementById("pname").textContent = me.name;
-  Rbx.setAvatar(document.getElementById("avatar"), me.avatar);   // a skin sorteada quando a conta foi criada
+  if (me.avatarSrc) document.getElementById("avatar").src = me.avatarSrc;   // easter egg: skin fixa de amigo
+  else Rbx.setAvatar(document.getElementById("avatar"), me.avatar);        // senão, a skin sorteada na criação da conta
   const o = document.getElementById("ovl");
   if (me.club) o.src = "textures/overlay" + me.club + ".png"; else o.style.display = "none";
   document.getElementById("sM").textContent = Rbx.unread(me);
