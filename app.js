@@ -146,8 +146,20 @@ const Rbx = (function () {
     document.querySelectorAll(".clock").forEach(c => c.textContent = t);
   }
   function fit() {
-    const k = innerWidth <= 480 ? Math.min(innerWidth / 320, innerHeight / 480) : Math.min(1.3, innerHeight / 520);
-    phone().style.transform = "scale(" + k + ")";
+    const p = phone(), w = innerWidth, h = innerHeight;
+    const mobile = Math.min(w, h) <= 480;
+    let k;
+    if (mobile && w <= h) {            // celular em pé: ocupa a tela toda (escala pela largura e estica a altura)
+      k = w / 320;
+      p.style.height = (h / k) + "px"; p.style.boxShadow = "none";
+    } else if (mobile) {               // celular deitado: cabe pela altura
+      k = h / 480;
+      p.style.height = "480px"; p.style.boxShadow = "none";
+    } else {                           // computador: moldura de iPhone no meio
+      k = Math.min(1.3, h / 520);
+      p.style.height = "480px"; p.style.boxShadow = "";
+    }
+    p.style.transform = "scale(" + k + ")";
   }
   tick(); setInterval(tick, 30000);
   fit(); addEventListener("resize", fit);
