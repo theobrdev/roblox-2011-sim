@@ -147,7 +147,9 @@ const Rbx = (function () {
   }
   function fit() {
     const p = phone(), w = innerWidth, h = innerHeight;
-    const mobile = Math.min(w, h) <= 480;
+    // celular/tablet: reconhecido pelo sistema (Android, iPhone...) ou por tela com toque, não só pelo tamanho
+    const mobile = Math.min(w, h) <= 600 || matchMedia("(pointer: coarse)").matches
+                   || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
     let k;
     if (mobile && w <= h) {            // celular em pé: ocupa a tela toda (escala pela largura e estica a altura)
       k = w / 320;
