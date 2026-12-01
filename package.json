@@ -1,0 +1,11 @@
+{
+  "name": "ios2011-sim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fan-made recreation and simulation of a 2011 iPhone app (not official).",
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
