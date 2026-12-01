@@ -1,0 +1,60 @@
+# Coloque este arquivo em  .github/workflows/build-apk.yml  no seu repositório.
+# Ele compila o APK sozinho no GitHub. Para rodar:
+#   aba Actions > "Build APK" > Run workflow     (gera o APK para baixar)
+#   ou crie uma Release/tag (ex.: v1.0)          (anexa o APK na Release)
+name: Build APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # copia o site para a pasta que o Capacitor empacota (o site na raiz continua igual)
+      - name: Copy site into www
+        run: |
+          mkdir -p www
+          cp *.html style.css app.js www/
+          cp -r textures www/ || true
+          cp -r avatars www/ || true
+
+      - run: npm install
+      - run: npx cap add android
+      - run: npx cap sync android
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ios2011-sim.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios2011-sim-apk
+          path: ios2011-sim.apk
+
+      - name: Attach APK to the Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ios2011-sim.apk
