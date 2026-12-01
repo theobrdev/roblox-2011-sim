@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ROBLOX for iPhone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="phone">
+  <div class="screen active" id="menu">
+    <div class="status"><span>AT&amp;T 3G</span><span class="clock">9:45 AM</span><span>100%</span></div>
+    <div class="bar"><a class="barbtn" id="logout" data-manual="1" href="index.html">Logout</a><img class="logo" src="textures/RobloxLogo.png" alt=""></div>
+    <div class="icons">
+      <a class="ic" style="left:18px;top:62px"  href="profile.html"><img src="textures/mainMenu_profile.png" alt="">Profile</a>
+      <a class="ic" style="left:115px;top:62px" href="friends.html"><img src="textures/mainMenu_friends.png" alt="">Friends</a>
+      <a class="ic" style="left:212px;top:62px" href="messages.html"><img src="textures/mainMenu_messages.png" alt="">Messages<i class="badge" id="badge"></i></a>
+      <a class="ic" style="left:18px;top:172px" href="club.html"><img src="textures/mainMenu_shop.png" alt="">Builders Club</a>
+      <a class="ic" style="left:115px;top:172px" href="news.html"><img src="textures/feedButton.png" alt="">News</a>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const me = Rbx.need();
+  const n = Rbx.unread(me), b = document.getElementById("badge");
+  b.textContent = n; b.style.display = n ? "block" : "none";
+  document.getElementById("logout").addEventListener("click", e => {
+    e.preventDefault();
+    Rbx.logout();
+    Rbx.go("index.html");
+  });
+</script>
+</body>
+</html>

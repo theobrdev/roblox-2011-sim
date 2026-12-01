@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>News - ROBLOX for iPhone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="phone">
+  <div class="screen active" id="news">
+    <div class="status"><span>AT&amp;T 3G</span><span class="clock">9:45 AM</span><span>100%</span></div>
+    <div class="bar"><a class="barbtn" href="menu.html"><img src="textures/launcherButton.png" alt=""></a>News</div>
+    <div class="content"><div class="list" id="nlist"></div></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  Rbx.need();
+
+  // Atualizações do Roblox em 2011 (o 3º valor = 1 destaca as que falam do app)
+  const NEWS = [
+    ["January 2011", [
+      ["Jan 6", "Exploits were fixed, ROBLOX ran faster on old graphics cards, and groups could now allow everyone (including players without Builders Club) into their group places."],
+      ["Jan 12", "Physics-based collision sounds are added."],
+      ["Jan 28", "Ambient occlusion is released."]]],
+    ["February 2011", [
+      ["Feb 3", "Groups could now advertise themselves."],
+      ["Feb 9", "In-game recording is tested."],
+      ["Feb 11 – Feb 28", "Transformers Prime Event."],
+      ["Feb 28", "The in-game screen recorder is released for all platforms."]]],
+    ["March 2011", [
+      ["Mar 9", "The Builders Club loyalty program is released, giving players additional daily Robux based on how long they have had Builders Club."],
+      ["Mar 10", "Roblox is released for Mac OS X. On the same day, the Lua-powered chat bar is introduced, but only for Mac clients."],
+      ["Mar 17", "Seth Deesub receives a million Robux through the Make a Wish Foundation."],
+      ["Mar 23", "New users can sign up with a gender option (Male or Female). A new player list is tested at Welcome to ROBLOX Building: players could resize it, hide it, and send friend requests by clicking names on the list."],
+      ["Mar 31", "The Prank a Pop Star! contest is announced."]]],
+    ["April 2011", [
+      ["Apr 5", "Facebook Connect is re-added. Guests are given \"official\" outfits, which would last until July 12, 2016."],
+      ["Apr 8", "Group owners can become \"allies\" and \"enemies\" with other groups. The Prank a Pop Star! contest ends and the winners are announced."],
+      ["Apr 14", "Basic data-persistence is added."],
+      ["Apr 28", "Users can now declare a primary group."]]],
+    ["May 2011", [
+      ["May 5", "Players could now see their favorited places on the Games page."],
+      ["May 20", "The player list receives a small revamp, moving to the top right, and is released publicly."],
+      ["May 26", "A basic iOS app for ROBLOX is released on iPhone and iPod, where users could check on their profile.", 1]]],
+    ["June 2011", [
+      ["Jun 16", "The ROBLOX Rally is announced."],
+      ["Jun 22", "Players could now follow a friend into the game they're playing."],
+      ["Jun 23", "The inventory now displays up to 10 items at a time, rather than all of the tools the player has. More items could be shown by clicking the \"Backpack\" button below the inventory. A new game GUI is being worked on."],
+      ["Jun 27", "Roblox releases a brand new game GUI, with almost everything receiving a major revamp. A \"Game Menu\" feature, where most in-game features are moved, is tested in Welcome to ROBLOX Building and Play Solo. A new forcefield is added."]]],
+    ["July 2011", [
+      ["Jul 14", "The Game Menu feature is released to the public."],
+      ["Jul 18", "Roblox's first television commercial is made and launched."],
+      ["Jul 22", "Teleportation between places (TeleportService) is added, which Shedletsky has been trying to do for a number of years."]]],
+    ["August 2011", [
+      ["Aug 1", "The ROBLOX Rally happens in San Francisco."],
+      ["Aug 11", "Mega Places are added. Also, a time of day slider was added, as well as Plugins."]]],
+    ["September 2011", [
+      ["Early Sep", "Chrome users can now directly launch Roblox in-browser."],
+      ["Sep 9", "Roblox game cards are now available in Canada."],
+      ["Sep 18", "The Roblox iPhone app can now allow the user to buy various kinds of Builders Club at various durations using iTunes money.", 1],
+      ["Sep 22", "Roblox has their first Rich Tester Day, where a tester on the Roblox Test Server could win 10,000 Robux."],
+      ["Sep 26", "Roblox releases their first toy: building blocks that spell 'ROBLOX'."]]],
+    ["October 2011", [
+      ["Oct 7", "Terrain Generation is finally released."],
+      ["Oct 21", "Roblox starts rolling out a Halloween site theme, where the site banner starts using a small Roblox logo for the first time."],
+      ["Oct 24", "Roblox game cards are now in Target and CVS."],
+      ["Oct 27", "The Meet an Interesting ROBLOXian series starts."]]],
+    ["November 2011", [
+      ["Nov 2", "Personal Servers are added."],
+      ["Nov 11", "The Level Up Contest begins."],
+      ["Nov 16", "The Level Up Contest ends."],
+      ["Mid-Nov", "Roblox releases game cards in the United Kingdom."],
+      ["Nov 21", "ROBLOX holds the 2011 Black Friday Sale, in which several catalog items' prices are reduced temporarily. Several items may also be timed, go on sale temporarily after being unavailable for a certain period, and new items are released."]]],
+    ["December 2011", [
+      ["Dec 8", "Fog is added. Badges no longer play \"victory.wav\" when earned."],
+      ["Dec 9", "Sword Fights on the Heights IV becomes Builders Club only. This caused protests from the Roblox Community, and the Suggestions and Ideas forum was filled with players asking Roblox to undo the update."],
+      ["Dec 23", "The Developer's Blog is renamed as the \"Community Blog\"."]]]
+  ];
+
+  document.getElementById("nlist").innerHTML = NEWS.map(([month, items]) =>
+    `<div class="section">${month}</div>` +
+    items.map(([d, t, hl]) => `<div class="nrow${hl ? " app" : ""}"><b>${d}</b><span>${t}</span></div>`).join("")
+  ).join("");
+</script>
+</body>
+</html>

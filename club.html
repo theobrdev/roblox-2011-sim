@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Builders Club - ROBLOX for iPhone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="phone">
+  <div class="screen active" id="club">
+    <div class="status"><span>AT&amp;T 3G</span><span class="clock">9:45 AM</span><span>100%</span></div>
+    <div class="bar"><a class="barbtn" href="menu.html"><img src="textures/launcherButton.png" alt=""></a>Builders Club</div>
+    <div class="content">
+      <div class="bal"><b><img src="textures/lightRobux.png" alt=""><span id="cR">0</span> R$</b><b><img src="textures/lightTix.png" alt=""><span id="cT">0</span> Tix</b></div>
+
+      <div class="plan bc"><div class="bg"><img class="card" src="textures/BuyBCMonthly.png" alt="">
+        <ul><li><img src="textures/check_bc.png" alt="">15 Robux daily</li><li><img src="textures/check_bc.png" alt="">10 places</li></ul>
+        <div class="buy" data-plan="BC">Buy</div></div></div>
+
+      <div class="plan tbc"><div class="bg"><img class="hat" src="textures/hat_tbc.png" alt="">
+        <ul><li><img src="textures/check_tbc.png" alt="">35 Robux daily</li><li><img src="textures/check_tbc.png" alt="">20 places</li></ul>
+        <div class="buy" data-plan="TBC">Buy</div></div></div>
+
+      <div class="plan obc"><div class="bg"><img class="card" src="textures/BuyOBCMonthly.png" alt="">
+        <ul><li><img src="textures/check_obc.png" alt="">60 Robux daily</li><li><img src="textures/check_obc.png" alt="">30 places</li></ul>
+        <div class="buy" data-plan="OBC">Buy</div></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const me = Rbx.need();
+  const PLANS = { BC: { name: "Builders Club", price: "$5.99" },
+                  TBC: { name: "Turbo Builders Club", price: "$11.99" },
+                  OBC: { name: "Outrageous Builders Club", price: "$19.99" } };
+
+  document.getElementById("cR").textContent = me.robux;
+  document.getElementById("cT").textContent = me.tix;
+
+  function render() {
+    document.querySelectorAll(".buy").forEach(b => b.textContent = me.club === b.dataset.plan ? "Current" : "Buy");
+  }
+  document.querySelectorAll(".buy").forEach(b => b.onclick = () => {
+    const key = b.dataset.plan, p = PLANS[key];
+    if (me.club === key) { Rbx.dialog("Builders Club", "You are already a " + p.name + " member.", [{ t: "OK" }]); return; }
+    Rbx.dialog("Confirm Your In-App Purchase", "Do you want to buy one month of " + p.name + " for " + p.price + "?", [
+      { t: "Cancel" },
+      { t: "Buy", pri: true, cb: () => {
+          me.club = key; Rbx.save(me); render();
+          setTimeout(() => Rbx.dialog("Thank You", "Your purchase was successful. You are now a " + p.name + " member.", [{ t: "OK" }]), 250);
+      } }
+    ]);
+  });
+  render();
+</script>
+</body>
+</html>

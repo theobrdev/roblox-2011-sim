@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Messages - ROBLOX for iPhone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="phone">
+
+  <!-- caixa de entrada -->
+  <div class="screen active" id="inbox">
+    <div class="status"><span>AT&amp;T 3G</span><span class="clock">9:45 AM</span><span>100%</span></div>
+    <div class="bar"><a class="barbtn" href="menu.html"><img src="textures/launcherButton.png" alt=""></a>Messages
+      <div class="barbtn r" id="newmsg"><img src="textures/iphone-mail-compose.png" alt=""></div></div>
+    <div class="content"><div class="list" id="mlist"></div></div>
+  </div>
+
+  <!-- ler mensagem -->
+  <div class="screen" id="msgview">
+    <div class="status"><span>AT&amp;T 3G</span><span class="clock">9:45 AM</span><span>100%</span></div>
+    <div class="bar"><div class="barbtn" id="backInbox">Inbox</div>Message</div>
+    <div class="content">
+      <div class="msgview"><h3 id="mvs"></h3><small id="mvf"></small><p id="mvb"></p></div>
+      <div class="acts">
+        <div class="barbtn" id="reply"><img src="textures/iphone-mail-compose.png" alt="">Reply</div>
+        <div class="barbtn" id="del"><img src="textures/delete_icon.png" alt="">Delete</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- escrever -->
+  <div class="screen" id="compose">
+    <div class="status"><span>AT&amp;T 3G</span><span class="clock">9:45 AM</span><span>100%</span></div>
+    <div class="bar"><div class="barbtn" id="cancel">Cancel</div><span id="ctitle">New Message</span><div class="barbtn r" id="send">Send</div></div>
+    <div class="content compose"><textarea id="ctext" placeholder="Type your message..."></textarea></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const me = Rbx.need();
+  const $ = s => document.querySelector(s);
+  let cur = null;
+
+  function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id)); }
+  function renderInbox() {
+    $("#mlist").innerHTML = me.msgs.length ? me.msgs.map(m => `
+      <div class="row" data-msg="${m.id}">
+        ${m.unread ? '<img class="dot" src="textures/UnreadDot.png" alt="">' : '<span class="dot"></span>'}
+        <div class="t"><b>${m.from}</b><i>${m.sub} — ${m.body}</i></div></div>`).join("")
+      : '<div class="empty">No messages</div>';
+  }
+
+  $("#mlist").addEventListener("click", e => {
+    const r = e.target.closest("[data-msg]"); if (!r) return;
+    cur = me.msgs.find(x => x.id == r.dataset.msg);
+    cur.unread = false; Rbx.save(me);
+    $("#mvs").textContent = cur.sub; $("#mvf").textContent = "From: " + cur.from; $("#mvb").textContent = cur.body;
+    show("msgview");
+  });
+  $("#backInbox").onclick = () => { renderInbox(); show("inbox"); };
+  $("#newmsg").onclick = () => { $("#ctext").value = ""; $("#ctitle").textContent = "New Message"; show("compose"); };
+  $("#reply").onclick  = () => { $("#ctext").value = ""; $("#ctitle").textContent = "Reply"; show("compose"); };
+  $("#cancel").onclick = () => { renderInbox(); show("inbox"); };
+  $("#del").onclick = () => {
+    me.msgs = me.msgs.filter(m => m !== cur); Rbx.save(me);
+    renderInbox(); show("inbox"); Rbx.toast("Message deleted");
+  };
+  $("#send").onclick = () => {
+    if (!$("#ctext").value.trim()) { Rbx.toast("Message is empty"); return; }
+    renderInbox(); show("inbox"); Rbx.toast("Message sent");
+  };
+
+  renderInbox();
+</script>
+</body>
+</html>

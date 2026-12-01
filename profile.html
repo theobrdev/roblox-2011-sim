@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Profile - ROBLOX for iPhone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="phone">
+  <div class="screen active" id="profile">
+    <div class="status"><span>AT&amp;T 3G</span><span class="clock">9:45 AM</span><span>100%</span></div>
+    <div class="bar"><a class="barbtn" href="menu.html"><img src="textures/launcherButton.png" alt=""></a><span id="pname"></span></div>
+    <div class="content">
+      <img class="avatar" id="avatar" alt="">
+      <img class="ovl" id="ovl" alt="">
+      <div class="statbox">
+        <div><img src="textures/darkMessages.png" alt=""><span id="sM">0</span></div>
+        <div><img src="textures/darkFriends.png" alt=""><span id="sF">0</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  const me = Rbx.need();
+  document.getElementById("pname").textContent = me.name;
+  Rbx.setAvatar(document.getElementById("avatar"), me.avatar);   // a skin sorteada quando a conta foi criada
+  const o = document.getElementById("ovl");
+  if (me.club) o.src = "textures/overlay" + me.club + ".png"; else o.style.display = "none";
+  document.getElementById("sM").textContent = Rbx.unread(me);
+  document.getElementById("sF").textContent = Rbx.FRIENDS.length;
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>ROBLOX for iPhone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="phone">
+  <div class="screen active" id="login">
+    <div class="status"><span>AT&amp;T 3G</span><span class="clock">9:45 AM</span><span>100%</span></div>
+    <img class="logo" src="textures/roblox_logo.png" alt="">
+    <form id="lf" autocomplete="off">
+      <input id="u" placeholder="Username" autocapitalize="off" autocorrect="off" enterkeyhint="go">
+      <input id="p" type="password" placeholder="Password" enterkeyhint="go">
+      <button type="submit" style="display:none"></button>
+    </form>
+    <div class="err" id="err"></div>
+    <div class="reg" id="reg">Register New Account</div>
+    <div class="disc">This is not official ROBLOX, just a recreation and simulation. For more information: <a href="legal.html">Legal Information</a></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // já está logado (ex.: apertou F5 ou voltou pro site)? vai direto pro menu
+  // (?out=1 = veio de uma página sem sessão: não redireciona, quebrando qualquer loop)
+  if (location.search.indexOf("out=1") !== -1) Rbx.logout();
+  else if (Rbx.me()) Rbx.go("menu.html", true);
+
+  document.getElementById("lf").onsubmit = e => {
+    e.preventDefault();
+    const u = document.getElementById("u").value.trim();
+    if (!u || !document.getElementById("p").value) {
+      document.getElementById("err").textContent = "Please enter your username and password.";
+      return;
+    }
+    Rbx.login(u);              // nome novo = conta nova = skin sorteada
+    Rbx.go("menu.html");
+  };
+  document.getElementById("reg").onclick = () =>
+    Rbx.toast("Type a new username and password to create an account");
+</script>
+</body>
+</html>

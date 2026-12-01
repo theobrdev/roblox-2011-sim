@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Friends - ROBLOX for iPhone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="phone">
+  <div class="screen active" id="friends">
+    <div class="status"><span>AT&amp;T 3G</span><span class="clock">9:45 AM</span><span>100%</span></div>
+    <div class="bar"><a class="barbtn" href="menu.html"><img src="textures/launcherButton.png" alt=""></a>Friends</div>
+    <div class="content"><div class="list" id="flist"></div></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  Rbx.need();
+  const on = Rbx.FRIENDS.filter(f => f.on), off = Rbx.FRIENDS.filter(f => !f.on);
+  const row = f => `<div class="row"><img class="av" src="${f.src || 'textures/' + f.img}" alt=""><div class="t"><b>${f.n}</b></div>${f.on ? '<span class="on">● Online</span>' : ''}</div>`;
+  document.getElementById("flist").innerHTML =
+    `<div class="section">Online (${on.length})</div>${on.map(row).join("")}` +
+    `<div class="section">Offline (${off.length})</div>${off.map(row).join("")}`;
+</script>
+</body>
+</html>
